@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Product Gallery</title>
+  <style>
+    /* =====================
+       CSS VARIABLES (THEMES)
+    ====================== */
+    :root {
+      --bg-color: #f4f4f4;
+      --card-bg: #ffffff;
+      --text-color: #222;
+      --btn-bg: #222;
+      --btn-text: #fff;
+      --shadow: rgba(0, 0, 0, 0.1);
+    }
+
+    body.dark {
+      --bg-color: #121212;
+      --card-bg: #1e1e1e;
+      --text-color: #f5f5f5;
+      --btn-bg: #f5f5f5;
+      --btn-text: #121212;
+      --shadow: rgba(255, 255, 255, 0.1);
+    }
+
+    /* =====================
+       GLOBAL STYLES
+    ====================== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: var(--bg-color);
+      color: var(--text-color);
+      min-height: 100vh;
+      padding: 40px;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    /* =====================
+       THEME TOGGLE BUTTON
+    ====================== */
+    .theme-toggle {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: var(--btn-bg);
+      color: var(--btn-text);
+      border: none;
+      padding: 10px 15px;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .theme-toggle:hover {
+      transform: scale(1.05);
+    }
+
+    /* =====================
+       PRODUCT GALLERY
+    ====================== */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+      max-width: 1000px;
+      margin: 80px auto 0;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 10px 25px var(--shadow);
+      transform: translateY(30px);
+      opacity: 0;
+      animation: fadeIn 0.8s forwards;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .card:nth-child(1) { animation-delay: 0.1s; }
+    .card:nth-child(2) { animation-delay: 0.3s; }
+    .card:nth-child(3) { animation-delay: 0.5s; }
+
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px var(--shadow);
+    }
+
+    .card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      transition: transform 0.3s;
+    }
+
+    .card:hover img {
+      transform: scale(1.1);
+    }
+
+    .card-content {
+      padding: 20px;
+      text-align: center;
+    }
+
+    .card-content h3 {
+      margin-bottom: 10px;
+    }
+
+    .card-content p {
+      font-size: 14px;
+      opacity: 0.8;
+      margin-bottom: 15px;
+    }
+
+    .card-content button {
+      background: var(--btn-bg);
+      color: var(--btn-text);
+      border: none;
+      padding: 10px 20px;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.2s;
+    }
+
+    .card-content button:hover {
+      transform: scale(1.05);
+    }
+
+    /* =====================
+       FADE IN ANIMATION
+    ====================== */
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Theme Toggle -->
+  <button class="theme-toggle" id="themeToggle">🌙 Dark Mode</button>
+
+  <!-- Product Gallery -->
+  <div class="gallery">
+    <div class="card">
+      <img src="https://picsum.photos/400/300?1" alt="Product 1">
+      <div class="card-content">
+        <h3>Product One</h3>
+        <p>High quality product with modern design.</p>
+        <button>Buy Now</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://picsum.photos/400/300?2" alt="Product 2">
+      <div class="card-content">
+        <h3>Product Two</h3>
+        <p>Perfect for everyday use and durability.</p>
+        <button>Buy Now</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://picsum.photos/400/300?3" alt="Product 3">
+      <div class="card-content">
+        <h3>Product Three</h3>
+        <p>Elegant style with premium materials.</p>
+        <button>Buy Now</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================
+       JAVASCRIPT
+  ====================== -->
+  <script>
+    const toggleBtn = document.getElementById("themeToggle");
+
+    toggleBtn.addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+
+      toggleBtn.textContent = document.body.classList.contains("dark")
+        ? "☀️ Light Mode"
+        : "🌙 Dark Mode";
+    });
+  </script>
+
+</body>
+</html>
